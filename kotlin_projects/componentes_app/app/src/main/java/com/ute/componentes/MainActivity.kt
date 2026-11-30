@@ -3,45 +3,28 @@ package com.ute.componentes
 import android.os.Bundle
 import androidx.activity.ComponentActivity
 import androidx.activity.compose.setContent
-import androidx.activity.enableEdgeToEdge
-import androidx.compose.foundation.layout.fillMaxSize
-import androidx.compose.foundation.layout.padding
-import androidx.compose.material3.Scaffold
-import androidx.compose.material3.Text
-import androidx.compose.runtime.Composable
-import androidx.compose.ui.Modifier
-import androidx.compose.ui.tooling.preview.Preview
-import com.ute.componentes.ui.theme.ComponentesTheme
+import androidx.compose.material3.MaterialTheme
+import com.ute.componentes.ui.components.*
+import com.ute.componentes.ui.components.EjercicioBasicoTextField
 
 class MainActivity : ComponentActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
-        enableEdgeToEdge()
         setContent {
-            ComponentesTheme {
-                Scaffold( modifier = Modifier.fillMaxSize() ) { innerPadding ->
-                    Greeting(
-                        name = "Android",
-                        modifier = Modifier.padding(innerPadding)
-                    )
-                }
+            MaterialTheme {
+                // ◀ CAMBIA AQUÍ para probar cada paso:
+                //EjercicioBasicoTextField()
+                // EjercicioTrapecio()
+                //CalculadoraCompra()
+                //EjercicioBasicoTextFieldConteo()
+                ConteoConBoton()
+                // Paso01_TextFieldScreen()
+                // Paso02_CardScreen()
+                // Paso03_LazyColumnScreen()
+                // Paso04_ScaffoldScreen()
+                // Paso05_NavBarScreen()
+                //Paso06_DialogosScreen()   // ← paso activo
             }
         }
-    }
-}
-
-@Composable
-fun Greeting(name: String, modifier: Modifier = Modifier) {
-    Text(
-        text = "Hello $name!",
-        modifier = modifier
-    )
-}
-
-@Preview(showBackground = true)
-@Composable
-fun GreetingPreview() {
-    ComponentesTheme {
-        Greeting("Android")
     }
 }
