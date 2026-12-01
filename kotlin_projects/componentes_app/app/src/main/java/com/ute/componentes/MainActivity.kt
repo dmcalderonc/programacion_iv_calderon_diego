@@ -17,13 +17,15 @@ class MainActivity : ComponentActivity() {
                 // EjercicioTrapecio()
                 //CalculadoraCompra()
                 //EjercicioBasicoTextFieldConteo()
-                ConteoConBoton()
-                // Paso01_TextFieldScreen()
-                // Paso02_CardScreen()
-                // Paso03_LazyColumnScreen()
-                // Paso04_ScaffoldScreen()
-                // Paso05_NavBarScreen()
-                //Paso06_DialogosScreen()   // ← paso activo
+                //ConteoConBoton()
+                //EjercicioBasicoLazyColumn()
+                //EjercicioBasicoScaffold()
+                //Paso01_TextFieldScreen()
+                //Paso02_CardScreen()
+                //Paso03_LazyColumnScreen()
+                //Paso04_ScaffoldScreen()
+                //Paso05_NavBarScreen()
+                Paso06_DialogosScreen()   // ← paso activo
             }
         }
     }
