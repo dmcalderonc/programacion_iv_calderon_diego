@@ -1,5 +1,6 @@
 // app/(tabs)/_layout.tsx
-import { Tabs } from 'expo-router'
+import { Tabs } from 'expo-router';
+import { Text, type TextStyle } from 'react-native';
 
 export default function TabsLayout() {
   return (
@@ -41,18 +42,28 @@ export default function TabsLayout() {
           ),
         }}
       />
+      <Tabs.Screen
+        name="motos_mp"
+        options={{
+          title:      'Motos',
+          tabBarIcon: ({ color, size }) => (
+            <TabIcon nombre="motos" color={color} size={size} />
+          ),
+        }}
+      />
     </Tabs>
-  )
+  );
 }
 
 // Icono simple con texto hasta que se instalen íconos vectoriales
-function TabIcon({ nombre, color, size }: { nombre: string; color: string; size: number }) {
+function TabIcon({ nombre, color, size }: { nombre: string; color: TextStyle['color']; size: number }) {
   const icono: Record<string, string> = {
     inicio:   '🖥',
     alertas:  '🔔',
     ajustes:  '⚙',
-  }
+    motos:    '🏍',
+  };
   return (
     <Text style={{ fontSize: size * 0.8, color }}>{icono[nombre]}</Text>
-  )
+  );
 }

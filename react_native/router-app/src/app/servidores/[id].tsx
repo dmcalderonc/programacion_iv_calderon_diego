@@ -1,6 +1,6 @@
 // app/servidores/[id].tsx
-import { ScrollView, StyleSheet, Text, View } from 'react-native'
-import { Stack, useLocalSearchParams, router } from 'expo-router'
+import { router, Stack, useLocalSearchParams } from 'expo-router'
+import { Pressable, ScrollView, StyleSheet, Text, View } from 'react-native'
 
 interface DetalleServidor {
   nombre:    string
@@ -101,6 +101,32 @@ export default function DetalleServidor() {
           <FilaDetalle key={p} etiqueta="Puerto" valor={p} />
         ))}
       </View>
+
+      <View style={styles.botonera}>
+        {/* push: apila otra pantalla encima */}
+        <Pressable
+          style={styles.botonAccion}
+          onPress={() => router.push('/servidores/2')}
+        >
+          <Text style={styles.botonAccionTexto}>Ver db-primary (push)</Text>
+        </Pressable>
+
+        {/* replace: reemplaza sin apilar */}
+        <Pressable
+          style={[styles.botonAccion, { backgroundColor: '#37474f' }]}
+          onPress={() => router.replace('/servidores/2')}
+        >
+          <Text style={styles.botonAccionTexto}>Ir a db-primary (replace)</Text>
+        </Pressable>
+
+        {/* back: vuelve al paso anterior */}
+        <Pressable
+          style={[styles.botonAccion, { backgroundColor: '#c62828' }]}
+          onPress={() => router.back()}
+        >
+          <Text style={styles.botonAccionTexto}>Volver (back)</Text>
+        </Pressable>
+      </View>
     </ScrollView>
   )
 }
@@ -141,4 +167,16 @@ const styles = StyleSheet.create({
   fila:     { flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center' },
   etiqueta: { fontSize: 13, color: '#546e7a', fontWeight: '500' },
   valor:    { fontSize: 13, color: '#1a1a1a', fontFamily: 'monospace', flexShrink: 1, textAlign: 'right' },
+  botonera: {
+    gap: 10,
+    marginTop: 8,
+    marginBottom: 32,
+  },
+  botonAccion: {
+    backgroundColor: '#1565c0',
+    borderRadius: 8,
+    padding: 12,
+    alignItems: 'center',
+  },
+  botonAccionTexto: { color: '#fff', fontWeight: '600', fontSize: 14 },
 })

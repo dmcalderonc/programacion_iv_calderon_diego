@@ -1,6 +1,6 @@
 // app/servidores/index.tsx
+import { Link, router, type Href } from 'expo-router'
 import { FlatList, Pressable, StyleSheet, Text, View } from 'react-native'
-import { Link, router } from 'expo-router'
 
 interface Servidor {
   id: string
@@ -33,7 +33,7 @@ export default function ListaServidores() {
         renderItem={({ item }) => (
           <Pressable
             style={({ pressed }) => [styles.tarjeta, pressed && styles.tarjetaPresionada]}
-            onPress={() => router.push(`/servidores/${item.id}`)}
+            onPress={() => router.push(`/servidores/${item.id}` as any)}
           >
             <View style={styles.fila}>
               <Text style={styles.nombre}>{item.nombre}</Text>
@@ -47,8 +47,12 @@ export default function ListaServidores() {
       />
 
       {/* Alternativa declarativa — un Link que lleva al primer servidor */}
-      <Link href="/servidores/1" style={styles.enlaceDirecto}>
-        Ir directo a web-01 (Link declarativo)
+      <Link href={'/servidores/1' as Href} asChild>
+        <Pressable style={styles.enlaceContenedor}>
+          <Text style={styles.enlaceDirecto}>
+            Ir directo a web-01 (Link declarativo)
+          </Text>
+        </Pressable>
       </Link>
     </View>
   )
@@ -72,6 +76,11 @@ const styles = StyleSheet.create({
   fila:       { flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center' },
   nombre:     { fontSize: 16, fontWeight: '600', color: '#1a1a1a' },
   ip:         { fontSize: 13, color: '#1565c0', fontFamily: 'monospace' },
+  enlaceContenedor: {
+    margin: 16,
+    backgroundColor: '#ffffff',
+    borderRadius: 10,
+  },
   badge: {
     borderRadius: 4,
     paddingHorizontal: 8,
