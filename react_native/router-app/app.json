@@ -1,11 +1,11 @@
 {
   "expo": {
-    "name": "Panel de Servidores",
-    "slug": "panel-servidores",
+    "name": "router-app",
+    "slug": "router-app",
     "version": "1.0.0",
     "orientation": "portrait",
     "icon": "./assets/images/icon.png",
-    "scheme": "panelserv",
+    "scheme": "routerapp",
     "userInterfaceStyle": "automatic",
     "ios": {
       "icon": "./assets/expo.icon"

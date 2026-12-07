@@ -74,8 +74,6 @@ export default function DetalleServidor() {
           ← Volver a la lista
         </Text>
       </View>
-
-      
     )
   }
 
@@ -104,7 +102,7 @@ export default function DetalleServidor() {
         ))}
       </View>
 
-       <View style={styles.botonera}>
+      <View style={styles.botonera}>
         {/* push: apila otra pantalla encima */}
         <Pressable
           style={styles.botonAccion}
@@ -129,7 +127,6 @@ export default function DetalleServidor() {
           <Text style={styles.botonAccionTexto}>Volver (back)</Text>
         </Pressable>
       </View>
-      
     </ScrollView>
   )
 }
@@ -170,7 +167,6 @@ const styles = StyleSheet.create({
   fila:     { flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center' },
   etiqueta: { fontSize: 13, color: '#546e7a', fontWeight: '500' },
   valor:    { fontSize: 13, color: '#1a1a1a', fontFamily: 'monospace', flexShrink: 1, textAlign: 'right' },
-
   botonera: {
     gap: 10,
     marginTop: 8,

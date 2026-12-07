@@ -42,7 +42,6 @@ export default function TabsLayout() {
           ),
         }}
       />
-
       <Tabs.Screen
         name="motos_mp"
         options={{
@@ -53,7 +52,7 @@ export default function TabsLayout() {
         }}
       />
     </Tabs>
-  )
+  );
 }
 
 // Icono simple con texto hasta que se instalen íconos vectoriales
@@ -63,8 +62,8 @@ function TabIcon({ nombre, color, size }: { nombre: string; color: TextStyle['co
     alertas:  '🔔',
     ajustes:  '⚙',
     motos:    '🏍',
-  }
+  };
   return (
     <Text style={{ fontSize: size * 0.8, color }}>{icono[nombre]}</Text>
-  )
+  );
 }

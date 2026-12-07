@@ -1,4 +1,4 @@
-// src/app/(tabs)/index.tsx — versión final (Paso 8)
+// app/(tabs)/index.tsx
 import { Pressable, ScrollView, StyleSheet, Text, View } from 'react-native'
 import { Stack, Link, router } from 'expo-router'
 

@@ -48,12 +48,12 @@ export default function ListaServidores() {
 
       {/* Alternativa declarativa — un Link que lleva al primer servidor */}
       <Link href={'/servidores/1' as Href} asChild>
-            <Pressable style={styles.enlaceContenedor}>
-                <Text style={styles.enlaceDirecto}>
-                Ir directo a web-01 (Link declarativo)
-                </Text>
-            </Pressable>
-            </Link>
+        <Pressable style={styles.enlaceContenedor}>
+          <Text style={styles.enlaceDirecto}>
+            Ir directo a web-01 (Link declarativo)
+          </Text>
+        </Pressable>
+      </Link>
     </View>
   )
 }
