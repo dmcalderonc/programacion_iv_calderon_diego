@@ -25,7 +25,22 @@ class MainActivity : ComponentActivity() {
                 //Paso03_LazyColumnScreen()
                 //Paso04_ScaffoldScreen()
                 //Paso05_NavBarScreen()
-                Paso06_DialogosScreen()   // ← paso activo
+                //Paso06_DialogosScreen()
+
+                // ── _mp · Venta de motos ──
+                //EjercicioBasicoTextField_mp()
+                //EjercicioTrapecio_mp()
+                //CalculadoraCompra_mp()
+                //EjercicioBasicoTextFieldConteo_mp()
+                //ConteoConBoton_mp()
+                //EjercicioBasicoLazyColumn_mp()
+                //EjercicioBasicoScaffold_mp()
+                //Paso01_TextFieldScreen_mp()
+                //Paso02_CardScreen_mp()
+                //Paso03_LazyColumnScreen_mp()
+                //Paso04_ScaffoldScreen_mp()
+                //Paso05_NavBarScreen_mp()
+                Paso06_DialogosScreen_mp()
             }
         }
     }
