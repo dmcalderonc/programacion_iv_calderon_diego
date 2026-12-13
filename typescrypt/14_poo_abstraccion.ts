@@ -1,4 +1,5 @@
 abstract class Boxeador {
+    abstract atacar(): void;
 }
 
 class Rocky extends Boxeador {
@@ -21,8 +22,7 @@ const boxeadores: Boxeador[] = [
 console.log(boxeadores);
 boxeadores.forEach(boxeador => boxeador.atacar());
 
-abstract class Boxeador {
-}
+
 
 abstract class Sayayin {
     abstract transformarse(): void;

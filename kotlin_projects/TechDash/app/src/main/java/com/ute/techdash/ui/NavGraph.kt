@@ -1,6 +1,7 @@
 package com.ute.techdash.ui
 
 
+
 import androidx.compose.runtime.Composable
 import androidx.navigation.compose.NavHost
 import androidx.navigation.compose.composable
@@ -9,6 +10,10 @@ import com.ute.techdash.ui.utils.ajustes.PantallaAjustes
 import com.ute.techdash.ui.hardware.DashboardHardware
 import com.ute.techdash.ui.hardware.gps.PantallaGPS
 import com.ute.techdash.ui.hardware.sensores.PantallaSensores
+import com.ute.techdash.ui.media.PantallaStreaming
+import com.ute.techdash.ui.tareas.PantallaTareas
+import com.ute.techdash.ui.notificaciones.PantallaConfigFCM
+import com.ute.techdash.ui.notificaciones.PantallaNotificacionesLocales
 
 @Composable
 fun TechDashNavGraph() {
@@ -18,6 +23,10 @@ fun TechDashNavGraph() {
         composable("gps")       { PantallaGPS() }
         composable("sensores")  { PantallaSensores() }
         composable("hardware")  { DashboardHardware() }
-        composable("ajustes")   { PantallaAjustes() }    // ← nuevo (p19)
+        composable("ajustes")   { PantallaAjustes() }
+        composable("tareas")    { PantallaTareas() }    // ← nuevo (p19)
+        composable("notificaciones") { PantallaNotificacionesLocales() }
+        composable("config_fcm")     { PantallaConfigFCM() }
+        composable("streaming") { PantallaStreaming() }
     }
 }

@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "704751190205",
+    "project_id": "agregar-app-android-93973",
+    "storage_bucket": "agregar-app-android-93973.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:704751190205:android:b335a3c7069056b649f7d4",
+        "android_client_info": {
+          "package_name": "com.ute.techdash_mp"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyB9By5m-kYRzg8xh-E5B1z6z4MKs0p7FR8"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}

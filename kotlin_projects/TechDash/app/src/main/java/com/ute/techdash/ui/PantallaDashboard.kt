@@ -14,6 +14,7 @@ import androidx.compose.foundation.lazy.grid.GridCells
 import androidx.compose.foundation.lazy.grid.LazyVerticalGrid
 import androidx.compose.foundation.lazy.grid.items
 import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.filled.CheckCircle
 import androidx.compose.material.icons.filled.Dashboard
 import androidx.compose.material.icons.filled.LocationOn
 import androidx.compose.material.icons.filled.Memory
@@ -36,6 +37,9 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import androidx.navigation.NavController
+import androidx.compose.material.icons.filled.Mail
+import androidx.compose.material.icons.filled.Notifications
+import androidx.compose.material.icons.filled.PlayCircle
 
 private data class Destino(
     val ruta: String,
@@ -51,8 +55,11 @@ fun PantallaDashboard(navController: NavController) {
         Destino("gps",      "GPS",      "Coordenadas en vivo",   Icons.Default.LocationOn),
         Destino("sensores", "Sensores", "Acelerómetro y luz",    Icons.Default.Sensors),
         Destino("hardware", "Hardware", "Dashboard unificado",   Icons.Default.Dashboard),
-        Destino("ajustes",  "Ajustes",  "Tema, nombre y fuente", Icons.Default.Settings)
-        // ← Checkpoint 2 añade "tareas" aquí
+        Destino("ajustes",  "Ajustes",  "Tema, nombre y fuente", Icons.Default.Settings),
+        Destino("tareas", "Tareas", "Lista y recordatorios", Icons.Default.CheckCircle),
+        Destino("notificaciones", "Notificaciones", "Locales, acciones y progreso", Icons.Default.Notifications),
+        Destino("config_fcm",     "Push FCM",       "Token y suscripción a topics",  Icons.Default.Mail),
+        Destino("streaming", "Streaming", "Video y audio online", Icons.Default.PlayCircle)
     )
 
     Scaffold(
@@ -95,7 +102,7 @@ fun PantallaDashboard(navController: NavController) {
                 textAlign = TextAlign.Center
             )
             Text(
-                "Páginas 18 y 19",
+                "Páginas 18, 19, 20 y 21",
                 style = MaterialTheme.typography.bodyMedium,
                 color = MaterialTheme.colorScheme.onSurfaceVariant,
                 textAlign = TextAlign.Center
