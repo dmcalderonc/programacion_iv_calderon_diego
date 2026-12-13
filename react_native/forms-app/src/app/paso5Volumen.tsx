@@ -1,8 +1,5 @@
 import { useState } from 'react'
-import { Alert, Pressable, SafeAreaView, ScrollView, TextInput,StyleSheet,Text, View } from 'react-native'
-
-
-const REGEX_IPV4 = /^(\d{1,3}\.){3}\d{1,3}$/
+import { Alert, Pressable, SafeAreaView, ScrollView, TextInput, StyleSheet, Text, View } from 'react-native'
 
 type CamposFormulario = {
   base: string
@@ -19,29 +16,20 @@ type ErroresFormulario = {
 function validar(campos: CamposFormulario): ErroresFormulario {
   const errores: ErroresFormulario = { base: null, altura: null, profundidad: null }
 
-  // base: obligatorio, al menos 2 caracteres, sin espacios
-  if (campos.base.trim().length === 0) {
-    errores.base = 'El base es obligatorio'
-  } else if (campos.base.trim().length < 2) {
-    errores.base = 'El base debe tener al menos 2 caracteres'
-  } else if (/\s/.test(campos.base)) {
-    errores.base = 'El base no puede contener espacios'
+  const validarNumero = (valor: string, nombreCampo: string) => {
+    if (valor.trim().length === 0) {
+      return `El campo ${nombreCampo} es obligatorio`
+    }
+    const numero = Number(valor)
+    if (isNaN(numero) || numero <= 0) {
+      return `Debe ser un número mayor a 0`
+    }
+    return null
   }
 
-  // IP: formato IPv4 básico
-  if (campos.altura.trim().length === 0) {
-    errores.altura = 'La dirección altura es obligatoria'
-  } else if (!REGEX_IPV4.test(campos.altura.trim())) {
-    errores.altura = 'Formato inválido (ej. 192.168.1.10)'
-  }
-
-  // profundidad: número entre 1 y 65535
-  const numeroPuerto = Number(campos.profundidad)
-  if (campos.profundidad.trim().length === 0) {
-    errores.profundidad = 'El puerto es obligatorio'
-  } else if (!Number.isInteger(numeroPuerto) || numeroPuerto < 1 || numeroPuerto > 65535) {
-    errores.profundidad = 'profundidad inválido (1 – 65 535)'
-  }
+  errores.base = validarNumero(campos.base, 'base')
+  errores.altura = validarNumero(campos.altura, 'altura')
+  errores.profundidad = validarNumero(campos.profundidad, 'profundidad')
 
   return errores
 }
@@ -72,7 +60,7 @@ export function Paso5Volumen() {
   const [campos, setCampos] = useState<CamposFormulario>({
     base: '',
     altura: '',
-    profundidad: '22',
+    profundidad: '',
   })
   const [errores, setErrores] = useState<ErroresFormulario>({
     base: null,
@@ -83,7 +71,6 @@ export function Paso5Volumen() {
 
   function actualizarCampo(campo: keyof CamposFormulario, valor: string) {
     setCampos((prev) => ({ ...prev, [campo]: valor }))
-    // Borra el error del campo mientras el usuario escribe (UX más amigable)
     if (errores[campo] !== null) {
       setErrores((prev) => ({ ...prev, [campo]: null }))
     }
@@ -95,14 +82,16 @@ export function Paso5Volumen() {
     if (hayErrores(nuevosErrores)) return
 
     setEnviado(true)
+    const volumen = Number(campos.base) * Number(campos.altura) * Number(campos.profundidad)
+
     Alert.alert(
-      'Servidor agregado',
-      `${campos.base} · ${campos.altura}:${campos.profundidad}`,
+      'Volumen calculado',
+      `El volumen total es: ${volumen.toFixed(2)}`,
       [
         {
-          text: 'Agregar otro',
+          text: 'Calcular otro',
           onPress: () => {
-            setCampos({ base: '', altura: '', profundidad: '22' })
+            setCampos({ base: '', altura: '', profundidad: '' })
             setErrores({ base: null, altura: null, profundidad: null })
             setEnviado(false)
           },
@@ -117,12 +106,12 @@ export function Paso5Volumen() {
         contentContainerStyle={styles5.scroll}
         keyboardShouldPersistTaps="handled"
       >
-        <Text style={styles5.titulo}>Agregar servidor</Text>
+        <Text style={styles5.titulo}>Calcular Volumen</Text>
         <Text style={styles5.subtitulo}>
           Los campos marcados con * son obligatorios
         </Text>
 
-        <CampoConError etiqueta="base del servidor *" error={errores.base}>
+        <CampoConError etiqueta="Base *" error={errores.base}>
           <TextInput
             style={[
               styles5.campo,
@@ -130,14 +119,13 @@ export function Paso5Volumen() {
             ]}
             value={campos.base}
             onChangeText={(v) => actualizarCampo('base', v)}
-            placeholder="ej. web-03"
-            autoCapitalize="none"
-            autoCorrect={false}
+            placeholder="ej. 10"
+            keyboardType="numeric"
             returnKeyType="next"
           />
         </CampoConError>
 
-        <CampoConError etiqueta="Dirección altura *" error={errores.altura}>
+        <CampoConError etiqueta="Altura *" error={errores.altura}>
           <TextInput
             style={[
               styles5.campo,
@@ -145,13 +133,13 @@ export function Paso5Volumen() {
             ]}
             value={campos.altura}
             onChangeText={(v) => actualizarCampo('altura', v)}
-            placeholder="192.168.1.10"
+            placeholder="ej. 5"
             keyboardType="numeric"
             returnKeyType="next"
           />
         </CampoConError>
 
-        <CampoConError etiqueta="profundidad *" error={errores.profundidad}>
+        <CampoConError etiqueta="Profundidad *" error={errores.profundidad}>
           <TextInput
             style={[
               styles5.campo,
@@ -159,8 +147,8 @@ export function Paso5Volumen() {
             ]}
             value={campos.profundidad}
             onChangeText={(v) => actualizarCampo('profundidad', v)}
-            placeholder="22"
-            keyboardType="number-pad"
+            placeholder="ej. 2"
+            keyboardType="numeric"
             returnKeyType="done"
             onSubmitEditing={onSubmit}
           />
@@ -175,7 +163,7 @@ export function Paso5Volumen() {
           onPress={onSubmit}
         >
           <Text style={styles5.textoBoton}>
-            {enviado ? '✓ Enviado' : 'Agregar servidor'}
+            {enviado ? '✓ Calculado' : 'Calcular volumen'}
           </Text>
         </Pressable>
       </ScrollView>

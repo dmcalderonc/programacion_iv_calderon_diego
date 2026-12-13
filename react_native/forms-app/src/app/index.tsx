@@ -17,6 +17,14 @@ import {
 } from 'react-native'
 import { Paso4Volumen } from './paso4Volumen'
 import { Paso5Volumen } from './paso5Volumen'
+import { Paso1Mp } from './paso1_mp'
+import { Paso2Mp } from './paso2_mp'
+import { Paso3Mp } from './paso3_mp'
+import { Paso4Mp } from './paso4_mp'
+import { Paso4VolumenMp } from './paso4Volumen_mp'
+import { Paso5Mp } from './paso5_mp'
+import { Paso5VolumenMp } from './paso5Volumen_mp'
+import { Paso6Mp } from './paso6_mp'
 
 
 // ┌──────────────────────────────────────────────────────────────────────┐
@@ -28,26 +36,42 @@ import { Paso5Volumen } from './paso5Volumen'
 // │  5  Formulario con validación — agregar servidor                    │
 // │  6  KeyboardAvoidingView — formulario sin tapado de teclado         │
 // └──────────────────────────────────────────────────────────────────────┘
-const PASO = 5.1
+const PASO = 6.1
 
 export default function Index() {
   switch (PASO) {
     case 1:
       return <Paso1 />
+    case 1.1:
+      return <Paso1Mp />
     case 2:
       return <Paso2 />
+    case 2.1:
+      return <Paso2Mp />
     case 3:
       return <Paso3 />
+    case 3.1:
+      return <Paso3Mp />
     case 4:
       return <Paso4 />
     case 4.1:
       return <Paso4Volumen />
+    case 4.2:
+      return <Paso4Mp/>
+    case 4.3:
+      return <Paso4VolumenMp />
     case 5:
       return <Paso5 />
     case 5.1:
       return <Paso5Volumen />
+    case 5.2:
+      return <Paso5Mp/>
+    case 5.3:
+      return <Paso5VolumenMp />
     case 6:
       return <Paso6 />
+    case 6.1:
+      return <Paso6Mp/>
     default:
       return (
         <View style={estilos.centrado}>
