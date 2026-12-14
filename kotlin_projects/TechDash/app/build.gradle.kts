@@ -63,11 +63,6 @@ dependencies {
     implementation("androidx.camera:camera-view:$cameraxVersion")
     implementation("androidx.camera:camera-video:$cameraxVersion")
 
-    // Media3 / ExoPlayer para reproducción de video
-    val media3Version = "1.5.1"
-    implementation("androidx.media3:media3-exoplayer:$media3Version")
-    implementation("androidx.media3:media3-ui:$media3Version")
-
     // Coil para mostrar imágenes
     implementation("io.coil-kt:coil-compose:2.7.0")
 

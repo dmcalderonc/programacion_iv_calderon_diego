@@ -17,12 +17,15 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.filled.ErrorOutline
 import androidx.compose.material.icons.filled.Forward10
 import androidx.compose.material.icons.filled.Pause
 import androidx.compose.material.icons.filled.PlayArrow
+import androidx.compose.material.icons.filled.Replay
 import androidx.compose.material.icons.filled.Replay10
 import androidx.compose.material.icons.filled.VolumeOff
 import androidx.compose.material.icons.filled.VolumeUp
+import androidx.compose.material3.Button
 import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
@@ -46,11 +49,15 @@ import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalLifecycleOwner
+import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.text.style.TextAlign
+import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.LifecycleEventObserver
 import androidx.media3.common.MediaItem
 import androidx.media3.common.MediaMetadata
+import androidx.media3.common.PlaybackException
 import androidx.media3.common.Player
 import androidx.media3.exoplayer.ExoPlayer
 import androidx.media3.ui.compose.PlayerSurface
@@ -83,6 +90,11 @@ fun ReproductorVideoUrl(
         }
     }
 
+    // Liberar el reproductor cuando sale de la composición (o si cambia la URL)
+    DisposableEffect(reproductor) {
+        onDispose { reproductor.release() }
+    }
+
     // Pausar/reanudar con el ciclo de vida
     DisposableEffect(lifecycleOwner) {
         val observer = LifecycleEventObserver { _, event ->
@@ -95,7 +107,6 @@ fun ReproductorVideoUrl(
         lifecycleOwner.lifecycle.addObserver(observer)
         onDispose {
             lifecycleOwner.lifecycle.removeObserver(observer)
-            reproductor.release()
         }
     }
 
@@ -106,6 +117,104 @@ fun ReproductorVideoUrl(
             modifier    = Modifier.fillMaxSize()
         )
         ControlesReproductor(reproductor = reproductor)
+
+        // Estados especiales: error de reproducción y fin del video (siempre visibles)
+        OverlayEstadoReproductor(reproductor = reproductor)
+    }
+}
+
+/**
+ * Muestra un mensaje + botón de reintento si ExoPlayer falla (URL caída, 403, sin red, etc.)
+ * y un botón de "volver a reproducir" cuando el video termina.
+ */
+@Composable
+private fun OverlayEstadoReproductor(reproductor: Player) {
+    var error    by remember { mutableStateOf<PlaybackException?>(null) }
+    var terminado by remember { mutableStateOf(false) }
+
+    DisposableEffect(reproductor) {
+        val listener = object : Player.Listener {
+            override fun onPlayerError(e: PlaybackException) {
+                error = e
+            }
+            override fun onPlaybackStateChanged(state: Int) {
+                terminado = state == Player.STATE_ENDED
+            }
+            override fun onMediaItemTransition(mediaItem: androidx.media3.common.MediaItem?, reason: Int) {
+                error     = null
+                terminado = false
+            }
+        }
+        // Estado inicial por si el error ocurrió antes de registrar el listener
+        terminado = reproductor.playbackState == Player.STATE_ENDED
+        reproductor.addListener(listener)
+        onDispose { reproductor.removeListener(listener) }
+    }
+
+    val fallo = error
+    when {
+        fallo != null -> {
+            Box(
+                modifier = Modifier
+                    .fillMaxSize()
+                    .background(Color.Black.copy(alpha = 0.85f)),
+                contentAlignment = Alignment.Center
+            ) {
+                Column(
+                    horizontalAlignment = Alignment.CenterHorizontally,
+                    verticalArrangement = Arrangement.spacedBy(12.dp),
+                    modifier = Modifier.padding(24.dp)
+                ) {
+                    Icon(
+                        Icons.Default.ErrorOutline,
+                        contentDescription = null,
+                        tint   = Color.White,
+                        modifier = Modifier.size(48.dp)
+                    )
+                    Text(
+                        "No se pudo reproducir el video",
+                        color = Color.White,
+                        style = MaterialTheme.typography.titleMedium,
+                        fontWeight = FontWeight.Bold
+                    )
+                    Text(
+                        fallo.localizedMessage ?: "Error desconocido (código ${fallo.errorCode})",
+                        color = Color.White.copy(alpha = 0.75f),
+                        style = MaterialTheme.typography.bodySmall,
+                        textAlign = TextAlign.Center,
+                        maxLines  = 4,
+                        overflow  = TextOverflow.Ellipsis
+                    )
+                    Button(onClick = {
+                        error = null
+                        reproductor.prepare()
+                        reproductor.play()
+                    }) {
+                        Icon(Icons.Default.Replay, null, modifier = Modifier.size(18.dp))
+                        Spacer(Modifier.size(8.dp))
+                        Text("Reintentar")
+                    }
+                }
+            }
+        }
+
+        terminado -> {
+            Box(
+                modifier = Modifier
+                    .fillMaxSize()
+                    .background(Color.Black.copy(alpha = 0.6f)),
+                contentAlignment = Alignment.Center
+            ) {
+                Button(onClick = {
+                    reproductor.seekTo(0)
+                    reproductor.play()
+                }) {
+                    Icon(Icons.Default.Replay, null, modifier = Modifier.size(18.dp))
+                    Spacer(Modifier.size(8.dp))
+                    Text("Volver a reproducir")
+                }
+            }
+        }
     }
 }
 

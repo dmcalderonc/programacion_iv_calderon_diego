@@ -1,22 +1,16 @@
 package com.ute.techdash.ui.media
 
-import androidx.media3.common.MediaItem
-import androidx.media3.common.MediaMetadata
-import androidx.media3.common.Player
-import androidx.media3.exoplayer.ExoPlayer
-import androidx.media3.ui.compose.PlayerSurface
-import androidx.media3.ui.compose.SURFACE_TYPE_SURFACE_VIEW
-
-// 📁 Puedes declarar esto al principio de ReproductorVideoUrl.kt o en ui/media/MediaEjemplos.kt
-// URLs de ejemplo para pruebas (fuentes públicas y gratuitas)
+// 📁 URLs de ejemplo para pruebas (fuentes públicas, gratuitas y verificadas con HTTP 200/206)
 object MediaEjemplos {
-    // Video MP4 directo
+    // Video MP4 directo (Big Buck Bunny 720p)
+    // ⚠ Verificado: la URL anterior de commondatastorage.googleapis.com devuelve 403 AccessDenied
     const val VIDEO_MP4   =
-        "https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/BigBuckBunny.mp4"
+        "https://test-videos.co.uk/vids/bigbuckbunny/mp4/h264/720/Big_Buck_Bunny_720_10s_5MB.mp4"
 
     // Video HLS (streaming adaptativo)
+    // ⚠ Verificado: la URL anterior de demo.unified-streaming.com devuelve 404
     const val VIDEO_HLS   =
-        "https://demo.unified-streaming.com/k8s/features/stable/video/tears-of-steel/tears-of-steel.iss/.m3u8"
+        "https://test-streams.mux.dev/x36xhzz/x36xhzz.m3u8"
 
     // Audio MP3 directo
     const val AUDIO_MP3   =
