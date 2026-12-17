@@ -1,7 +1,9 @@
 // di/RepositoryModule.kt
 package com.calderon.shopapp.di
 
+import com.calderon.shopapp.data.repository.AuthRepositoryImpl
 import com.calderon.shopapp.data.repository.CategoryRepositoryImpl
+import com.calderon.shopapp.domain.repository.AuthRepository
 import com.calderon.shopapp.domain.repository.CategoryRepository
 import dagger.Binds
 import dagger.Module
@@ -14,9 +16,10 @@ import javax.inject.Singleton
 abstract class RepositoryModule {
 
     @Binds @Singleton
-    abstract fun bindCategoryRepository(
-        impl: CategoryRepositoryImpl,
-    ): CategoryRepository
+    abstract fun bindAuthRepository(impl: AuthRepositoryImpl): AuthRepository
+
+    @Binds @Singleton
+    abstract fun bindCategoryRepository(impl: CategoryRepositoryImpl): CategoryRepository
 
     // Los demás repositorios se añaden en los módulos siguientes
 }
